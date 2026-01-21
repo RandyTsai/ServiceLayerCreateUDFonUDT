@@ -107,108 +107,88 @@ def main(database_name: str, sap_account: str, sap_password: str):
 
 
     all_fields = [
-        {
-            "Name": "BatchID",
-            "Type": "db_Alpha",
-            "Size": 50,
-            "Description": "Batch ID",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 0,
-            "EditSize": 50,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "Status",
-            "Type": "db_Alpha",
-            "Size": 20,
-            "Description": "Process Status",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 1,
-            "EditSize": 20,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": [
-                {
-                    "Value": "0-Pending",
-                    "Description": ""
-                },
-                {
-                    "Value": "1-PO_Created",
-                    "Description": ""
-                },
-                {
-                    "Value": "2-SO_Created",
-                    "Description": ""
-                },
-                {
-                    "Value": "3-Completed",
-                    "Description": ""
-                }
-            ]
-        },
-        {
-            "Name": "ErrorMsg",
-            "Type": "db_Alpha",
-            "Size": 254,
-            "Description": "Error Message",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 2,
-            "EditSize": 254,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "RetryCnt",
-            "Type": "db_Numeric",
-            "Size": 6,
-            "Description": "Retry Count",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "0",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 3,
-            "EditSize": 2,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        }
-    ]
+        # {
+        #     "Name": "BatchID",
+        #     "Type": "db_Alpha",
+        #     "Size": 50,
+        #     "Description": "Batch ID",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 0,
+        #     "EditSize": 50,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "Status",
+        #     "Type": "db_Alpha",
+        #     "Size": 20,
+        #     "Description": "Process Status",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 1,
+        #     "EditSize": 20,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": [
+        #         {
+        #             "Value": "0-Pending",
+        #             "Description": ""
+        #         },
+        #         {
+        #             "Value": "1-PO_Created",
+        #             "Description": ""
+        #         },
+        #         {
+        #             "Value": "2-SO_Created",
+        #             "Description": ""
+        #         },
+        #         {
+        #             "Value": "3-Completed",
+        #             "Description": ""
+        #         }
+        #     ]
+        # },
+        # {
+        #     "Name": "ErrorMsg",
+        #     "Type": "db_Alpha",
+        #     "Size": 254,
+        #     "Description": "Error Message",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 2,
+        #     "EditSize": 254,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "RetryCnt",
+        #     "Type": "db_Numeric",
+        #     "Size": 6,
+        #     "Description": "Retry Count",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "0",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 3,
+        #     "EditSize": 2,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
 
-    for e in all_fields:
-
-        print("create element: ")
-        print(e)
-
-        try:
-            response = requests.post(
-                url=f"{base_url}/UserFieldsMD",
-                cookies=cookies,
-                verify=False,
-                json=e
-            )
-
-            response_dict = json.loads(response.text)
-            print(f"response:　{response_dict}")
-
-
-        except Exception as e:
-            print(f'error={e}')
 
         # {  # need link table
         #     "Name": "ItemCode",
@@ -226,55 +206,59 @@ def main(database_name: str, sap_account: str, sap_password: str):
         #     "LinkedSystemObject": "",
         #     "ValidValuesMD": []
         # },
-        """
-        {
-            "Name": "Quantity",
-            "Type": "db_Float",
-            "Size": 16,
-            "Description": "Quantity",
-            "SubType": "st_Quantity",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 5,
-            "EditSize": 16,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "SrcDB",
-            "Type": "db_Alpha",
-            "Size": 20,
-            "Description": "Source DB",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 6,
-            "EditSize": 20,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "TgtDB",
-            "Type": "db_Alpha",
-            "Size": 20,
-            "Description": "Target DB",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 7,
-            "EditSize": 20,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
+
+
+
+        # {
+        #     "Name": "Quantity",
+        #     "Type": "db_Float",
+        #     "Size": 16,
+        #     "Description": "Quantity",
+        #     "SubType": "st_Quantity",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 5,
+        #     "EditSize": 16,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "SrcDB",
+        #     "Type": "db_Alpha",
+        #     "Size": 20,
+        #     "Description": "Source DB",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 6,
+        #     "EditSize": 20,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "TgtDB",
+        #     "Type": "db_Alpha",
+        #     "Size": 20,
+        #     "Description": "Target DB",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 7,
+        #     "EditSize": 20,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+
+
         # {  # need link bp code
         #     "Name": "S1_CardCode",
         #     "Type": "db_Alpha",
@@ -291,273 +275,277 @@ def main(database_name: str, sap_account: str, sap_password: str):
         #     "LinkedSystemObject": "",
         #     "ValidValuesMD": []
         # },
-        {
-            "Name": "S1_DocDate",
-            "Type": "db_Date",
-            "Size": 8,
-            "Description": "Date",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 9,
-            "EditSize": 8,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S1_Remarks",
-            "Type": "db_Alpha",
-            "Size": 254,
-            "Description": "Remarks",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 10,
-            "EditSize": 254,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S1_ShipTo",
-            "Type": "db_Alpha",
-            "Size": 100,
-            "Description": "ShipTo",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 11,
-            "EditSize": 100,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S1_DelDate",
-            "Type": "db_Date",
-            "Size": 8,
-            "Description": "Row Del.Date",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 12,
-            "EditSize": 8,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S1_ImportLog",
-            "Type": "db_Alpha",
-            "Size": 50,
-            "Description": "Row ImportLog",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 13,
-            "EditSize": 50,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S1_FreeTxt",
-            "Type": "db_Alpha",
-            "Size": 50,
-            "Description": "Row FreeText",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 14,
-            "EditSize": 50,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S1_OriShipDate",
-            "Type": "db_Date",
-            "Size": 8,
-            "Description": "Row Original ShipDate",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 15,
-            "EditSize": 8,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S1_Purchsing_Entity",
-            "Type": "db_Alpha",
-            "Size": 50,
-            "Description": "Row TMSN PurchasingEntity",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 16,
-            "EditSize": 50,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S1_DocNum",
-            "Type": "db_Numeric",
-            "Size": 11,
-            "Description": "Result DocNum",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 17,
-            "EditSize": 10,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S1_DocEntry",
-            "Type": "db_Numeric",
-            "Size": 11,
-            "Description": "Result DocEntry",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 18,
-            "EditSize": 10,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
 
 
+        # {
+        #     "Name": "S1_DocDate",
+        #     "Type": "db_Date",
+        #     "Size": 8,
+        #     "Description": "Date",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 9,
+        #     "EditSize": 8,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "S1_Remarks",
+        #     "Type": "db_Alpha",
+        #     "Size": 254,
+        #     "Description": "Remarks",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 10,
+        #     "EditSize": 254,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "S1_ShipTo",
+        #     "Type": "db_Alpha",
+        #     "Size": 100,
+        #     "Description": "ShipTo",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 11,
+        #     "EditSize": 100,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "S1_DelDate",
+        #     "Type": "db_Date",
+        #     "Size": 8,
+        #     "Description": "Row Del.Date",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 12,
+        #     "EditSize": 8,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "S1_ImportLog",
+        #     "Type": "db_Alpha",
+        #     "Size": 50,
+        #     "Description": "Row ImportLog",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 13,
+        #     "EditSize": 50,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "S1_FreeTxt",
+        #     "Type": "db_Alpha",
+        #     "Size": 50,
+        #     "Description": "Row FreeText",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 14,
+        #     "EditSize": 50,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "S1_OriShipDate",
+        #     "Type": "db_Date",
+        #     "Size": 8,
+        #     "Description": "Row Original ShipDate",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 15,
+        #     "EditSize": 8,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "S1_Purchsing_Entity",
+        #     "Type": "db_Alpha",
+        #     "Size": 50,
+        #     "Description": "Row TMSN PurchasingEntity",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 16,
+        #     "EditSize": 50,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "S1_DocNum",
+        #     "Type": "db_Numeric",
+        #     "Size": 11,
+        #     "Description": "Result DocNum",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 17,
+        #     "EditSize": 10,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "S1_DocEntry",
+        #     "Type": "db_Numeric",
+        #     "Size": 11,
+        #     "Description": "Result DocEntry",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 18,
+        #     "EditSize": 10,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
 
-        {  # need linke bpcode
-            "Name": "S2_CardCode",
-            "Type": "db_Alpha",
-            "Size": 20,
-            "Description": "Customer Code",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 19,
-            "EditSize": 20,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S2_RefNum",
-            "Type": "db_Alpha",
-            "Size": 100,
-            "Description": "Cust Ref. No",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 20,
-            "EditSize": 100,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S2_DocDate",
-            "Type": "db_Date",
-            "Size": 8,
-            "Description": "Date",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 21,
-            "EditSize": 8,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S2_WhsCode",
-            "Type": "db_Alpha",
-            "Size": 10,
-            "Description": "Row Warehouse",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 22,
-            "EditSize": 10,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S2_DelDate",
-            "Type": "db_Date",
-            "Size": 8,
-            "Description": "Row Del.Date",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 23,
-            "EditSize": 8,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        {
-            "Name": "S2_DocNum",
-            "Type": "db_Numeric",
-            "Size": 11,
-            "Description": "Result DocNum",
-            "SubType": "st_None",
-            "LinkedTable": "",
-            "DefaultValue": "",
-            "TableName": "@TRI_TRADE2",
-            "FieldID": 24,
-            "EditSize": 10,
-            "Mandatory": "tNO",
-            "LinkedUDO": "",
-            "LinkedSystemObject": "",
-            "ValidValuesMD": []
-        },
-        
-        
-        
+
+        # {  # need linke bpcode
+        #     "Name": "S2_CardCode",
+        #     "Type": "db_Alpha",
+        #     "Size": 20,
+        #     "Description": "Customer Code",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 19,
+        #     "EditSize": 20,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+
+
+        # {
+        #     "Name": "S2_RefNum",
+        #     "Type": "db_Alpha",
+        #     "Size": 100,
+        #     "Description": "Cust Ref. No",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 20,
+        #     "EditSize": 100,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "S2_DocDate",
+        #     "Type": "db_Date",
+        #     "Size": 8,
+        #     "Description": "Date",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 21,
+        #     "EditSize": 8,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+
+
+        # {
+        #     "Name": "S2_WhsCode",
+        #     "Type": "db_Alpha",
+        #     "Size": 10,
+        #     "Description": "Row Warehouse",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 22,
+        #     "EditSize": 10,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+
+
+        # {
+        #     "Name": "S2_DelDate",
+        #     "Type": "db_Date",
+        #     "Size": 8,
+        #     "Description": "Row Del.Date",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 23,
+        #     "EditSize": 8,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
+        # {
+        #     "Name": "S2_DocNum",
+        #     "Type": "db_Numeric",
+        #     "Size": 11,
+        #     "Description": "Result DocNum",
+        #     "SubType": "st_None",
+        #     "LinkedTable": "",
+        #     "DefaultValue": "",
+        #     "TableName": "@TRI_TRADE2",
+        #     "FieldID": 24,
+        #     "EditSize": 10,
+        #     "Mandatory": "tNO",
+        #     "LinkedUDO": "",
+        #     "LinkedSystemObject": "",
+        #     "ValidValuesMD": []
+        # },
         {
             "Name": "S3_CardCode",
             "Type": "db_Alpha",
             "Size": 15,
-            "Description": "Vendor Code",
+            "Description": "RBU Vendor Code",
             "SubType": "st_None",
             "LinkedTable": "",
             "DefaultValue": "",
@@ -605,7 +593,7 @@ def main(database_name: str, sap_account: str, sap_password: str):
             "Name": "S3_WhsCode",
             "Type": "db_Alpha",
             "Size": 10,
-            "Description": "Row Warehouse",
+            "Description": "RBU Row Warehouse",
             "SubType": "st_None",
             "LinkedTable": "",
             "DefaultValue": "",
@@ -713,7 +701,29 @@ def main(database_name: str, sap_account: str, sap_password: str):
             "LinkedSystemObject": "",
             "ValidValuesMD": []
         }
-         """
+
+    ]
+
+    for e in all_fields:
+
+        print("create element: ")
+        print(e)
+
+        try:
+            response = requests.post(
+                url=f"{base_url}/UserFieldsMD",
+                cookies=cookies,
+                verify=False,
+                json=e
+            )
+
+            response_dict = json.loads(response.text)
+            print(f"response:　{response_dict}")
+
+
+        except Exception as e:
+            print(f'error={e}')
+
 
 
 
